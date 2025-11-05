@@ -1,5 +1,6 @@
 from turtle import Turtle
 from random import choice, randint
+
 COLORS = ["red", "orange", "yellow", "green", "blue", "purple"]
 STARTING_MOVE_DISTANCE = 5
 MOVE_INCREMENT = 10
@@ -9,24 +10,24 @@ class CarManager(Turtle):
 
     def __init__(self):
         super().__init__()
-        self.hideturtle()
-        self.all_cars = []
-        self.car_speed = STARTING_MOVE_DISTANCE
+        self.shape("square")
+        self.turtlesize(stretch_len=2)
+        self.color(choice(COLORS))
+        self.setheading(180)
+        self.penup()
+        self.move_distance = STARTING_MOVE_DISTANCE
+        self.reset_position()
 
-    def create_car (self):
-        random_chance = randint(1, 6)
-        if random_chance == 1:
-            new_car = Turtle("square")
-            new_car.shapesize(stretch_len=2)
-            new_car.penup()
-            new_car.color(choice(COLORS))
-            random_y = randint(-220, 220)
-            new_car.goto(300, random_y)
-            self.all_cars.append(new_car)
+    def move_car(self):
+        self.forward(self.move_distance)
 
-    def move_cars(self):
-        for car in self.all_cars:
-            car.backward(self.car_speed)
+    def out_of_bounds(self):
+        return self.xcor() < -340
 
-    def level_up(self):
-        self.car_speed += MOVE_INCREMENT
+    def reset_position(self):
+        random_x = randint(300, 900)
+        random_y = randint(-220, 220)
+        self.goto(random_x, random_y)
+
+    def increase_speed(self):
+        self.move_distance += MOVE_INCREMENT
